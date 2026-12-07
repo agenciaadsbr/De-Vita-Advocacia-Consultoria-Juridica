@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redirecionando para o WhatsApp | De Vita Advocacia e Consultoria Jurídica</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0E0E0E">
+<link rel="icon" href="/assets/monograma-devita.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; min-height: 100%; }
+  body { min-height: 100vh; min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding: 32px 20px; box-sizing: border-box; background: radial-gradient(900px 500px at 50% 0%, #2A2216 0%, #0E0E0E 65%); color: #F5F0E6; font-family: Montserrat, system-ui, sans-serif; text-align: center; }
+  .box { max-width: 520px; }
+  .logo { height: 54px; width: auto; display: block; margin: 0 auto 40px; }
+  h1 { margin: 0 0 14px; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(32px, 6vw, 44px); line-height: 1.08; }
+  h1 em { color: #D9BF8C; }
+  p { margin: 0 0 28px; color: #CFC7B8; font-size: 16px; line-height: 1.6; }
+  .count { width: 84px; height: 84px; margin: 0 auto 28px; border-radius: 50%; border: 1px solid #8C6A3C; display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 40px; color: #E3C99A; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; background: #13883C; color: #FFFFFF; text-decoration: none; padding: 16px 28px; border-radius: 999px; font-weight: 600; font-size: 15px; box-shadow: 0 14px 30px -14px rgba(19,136,60,0.7); }
+  .btn:focus-visible { outline: 2px solid #D9BF8C; outline-offset: 3px; }
+  .small { margin-top: 24px; font-size: 13px; color: #A99F8E; }
+  .small a { color: #D9BF8C; }
+</style>
+</head>
+<body>
+<main class="box">
+  <img class="logo" src="/assets/logo-devita.png" alt="De Vita Advocacia e Consultoria Jurídica">
+  <h1>Recebemos seus dados. <em>Obrigado!</em></h1>
+  <p>Você será redirecionado(a) automaticamente para o atendimento no WhatsApp.</p>
+  <div class="count" aria-live="polite"><span id="n">3</span></div>
+  <a id="wa" class="btn" href="https://wa.me/5521968842316" target="_top" rel="noopener">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.23 3.7 8.23 8.24 0 4.55-3.7 8.24-8.23 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg>
+    Abrir o WhatsApp
+  </a>
+  <p class="small">Se o WhatsApp não abrir, toque no botão acima.</p>
+</main>
+<script>
+(function () {
+  var NUMERO = '5521968842316';
+  var MSG = {
+    trabalhista: 'Olá! Preenchi o formulário no site da De Vita Advocacia e gostaria de falar sobre uma questão trabalhista.',
+    criminal: 'Olá! Preenchi o formulário no site da De Vita Advocacia e preciso de orientação jurídica criminal.'
+  };
+  var area = new URLSearchParams(location.search).get('area');
+  var texto = MSG[area] || 'Olá! Preenchi o formulário no site da De Vita Advocacia e gostaria de atendimento.';
+  var WA = 'https://wa.me/' + NUMERO + '?text=' + encodeURIComponent(texto);
+  document.getElementById('wa').href = WA;
+  var el = document.getElementById('n'), c = 3;
+  function go() { try { window.top.location.href = WA; } catch (e) { window.location.href = WA; } }
+  var t = setInterval(function () {
+    c--;
+    if (c <= 0) { clearInterval(t); el.textContent = '✓'; go(); return; }
+    el.textContent = c;
+  }, 1000);
+})();
+</script>
+</body>
+</html>
